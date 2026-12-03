@@ -4,7 +4,7 @@
   const page = document.body.dataset.page || '';
   const is = (key) => page === key ? ' is-active' : '';
   const header = document.querySelector('[data-site-header]');
-  if (header) {
+  if (header && !header.querySelector('.site-header')) {
     header.innerHTML = `
       <header class="site-header">
         <div class="container site-header__inner">
@@ -19,6 +19,8 @@
           </nav>
         </div>
       </header>`;
+  }
+  if (header) {
     if (VK_UPGRADE_NOTICE_ACTIVE && !document.querySelector('.vk-upgrade-notice')) {
       document.body.classList.add('vk-has-upgrade-notice');
       header.insertAdjacentHTML('afterend', `
@@ -41,7 +43,7 @@
     });
   }
   const footer = document.querySelector('[data-site-footer]');
-  if (footer) {
+  if (footer && !footer.querySelector('.site-footer')) {
     footer.innerHTML = `
       <footer class="site-footer">
         <div class="container">
@@ -56,7 +58,7 @@
                 <a href="/tarot.html">Zahájit výklad</a>
                 <a href="/blog.html">Magazín</a>
                 <a href="/#faq">FAQ</a>
-                <a href="mailto:info@tomys.cz">Kontakt</a>
+                <a href="/kontakt.html">Kontakt</a>
               </div>
             </div>
             <div>
@@ -72,4 +74,5 @@
         </div>
       </footer>`;
   }
+  document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 })();

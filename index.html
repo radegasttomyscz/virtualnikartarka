@@ -26,16 +26,31 @@
   <title>Virtuální kartářka – výklad na otázku i na 30 dní</title>
   <meta name="description" content="Osobní tarotový výklad na konkrétní otázku nebo obsáhlejší výklad na následujících 30 dní. Tři karty, soukromý odkaz a výklad e-mailem." />
   <link rel="canonical" href="https://virtualnikartarka.cz/" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://virtualnikartarka.cz/#organization", "name": "Virtuální kartářka", "url": "https://virtualnikartarka.cz/", "logo": "https://virtualnikartarka.cz/assets/apple-touch-icon.png", "email": "info@tomys.cz", "founder": {"@type": "Person", "name": "Tomáš Čaňa"}}, {"@type": "WebSite", "@id": "https://virtualnikartarka.cz/#website", "name": "Virtuální kartářka", "url": "https://virtualnikartarka.cz/", "inLanguage": "cs", "publisher": {"@id": "https://virtualnikartarka.cz/#organization"}}, {"@type": "Service", "@id": "https://virtualnikartarka.cz/#service", "name": "Tarotový výklad online", "serviceType": "Symbolický tarotový výklad ze tří karet", "provider": {"@id": "https://virtualnikartarka.cz/#organization"}, "areaServed": "CZ", "availableLanguage": "cs", "offers": [{"@type": "Offer", "name": "Výklad na otázku", "price": "49", "priceCurrency": "CZK", "url": "https://virtualnikartarka.cz/tarot.html?type=otazka"}, {"@type": "Offer", "name": "Výklad na 30 dní", "price": "99", "priceCurrency": "CZK", "url": "https://virtualnikartarka.cz/tarot.html?type=30dni"}]}, {"@type": "FAQPage", "@id": "https://virtualnikartarka.cz/#faq", "mainEntity": [{"@type": "Question", "name": "Jaký je rozdíl mezi výkladem na otázku a výkladem na 30 dní?", "acceptedAnswer": {"@type": "Answer", "text": "Výklad na otázku je kratší a míří na konkrétní situaci. Výklad na 30 dní je obsáhlejší a rozvíjí širší obraz následujícího měsíce."}}, {"@type": "Question", "name": "Uvidím něco zdarma?", "acceptedAnswer": {"@type": "Answer", "text": "Uvidíš vybrané karty a jejich názvy. Celý osobní výklad se otevře až po dokončení objednávky."}}, {"@type": "Question", "name": "Přijde výklad e-mailem?", "acceptedAnswer": {"@type": "Answer", "text": "Ano. Po zpracování objednávky přijde e-mail s odkazem na soukromou výsledkovou stránku."}}, {"@type": "Question", "name": "Je výklad oficiální předpověď budoucnosti?", "acceptedAnswer": {"@type": "Answer", "text": "Ne. Jde o symbolickou interpretaci tarotových karet. Výklad není oficiální věštbou, garancí budoucí události ani odborným zdravotním, finančním, právním či psychologickým doporučením."}}, {"@type": "Question", "name": "Můžu se ke kartám vracet opakovaně?", "acceptedAnswer": {"@type": "Answer", "text": "Ano. U konkrétní otázky dává smysl vrátit se ve chvíli, kdy se situace posune. U měsíčního výkladu je přirozený rytmus zhruba jednou za 30 dní."}}]}]}</script>
 </head>
 <body data-page="home">
-  <div data-site-header></div>
+  <div data-site-header>
+      <header class="site-header">
+        <div class="container site-header__inner">
+          <a class="brand" href="/">Virtuální <span>kartářka</span></a>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="siteNav">Menu</button>
+          <nav class="site-nav" id="siteNav" aria-label="Hlavní navigace">
+            <a class="is-active" href="/">Úvod</a>
+            <a href="/#jak-to-funguje">Jak to funguje</a>
+            <a href="/#cenik">Ceník</a>
+            <a href="/blog.html">Magazín</a>
+            <a class="nav-button" href="/tarot.html">Zahájit výklad</a>
+          </nav>
+        </div>
+      </header>
+  </div>
   <main class="site-main">
 
     <section class="hero">
       <div class="container">
         <div class="sigil"><span>☾</span></div>
-        <span class="eyebrow">Tarotový výklad online</span>
-        <h1>Virtuální kartářka</h1>
+        <span class="eyebrow">Soukromý výklad ze tří karet</span>
+        <h1>Virtuální kartářka <span class="h1-sub">tarotový výklad karet online</span></h1>
         <p class="hero-sub">Jedna otázka, nebo celý výhled na další měsíc.</p>
         <p class="hero-copy">Polož konkrétní otázku, nebo si nech otevřít obsáhlejší výklad pro následujících 30 dní. Tři karty, soukromý odkaz a výklad doručený e-mailem.</p>
         <div class="hero-actions">
@@ -184,6 +199,7 @@
             </figcaption>
           </figure>
         </div>
+        <p class="reviews-note">Zkušenosti jsou zkrácené ohlasy uživatelů. Neověřujeme je ve vazbě na konkrétní objednávku.</p>
       </div>
     </section>
 
@@ -230,7 +246,36 @@
     </section>
 
   </main>
-  <div data-site-footer></div>
+  <div data-site-footer>
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-grid">
+            <div>
+              <div class="footer-title">Virtuální kartářka</div>
+              <p>Osobní tarotový výklad na konkrétní otázku nebo na následujících 30 dní. Tři karty a soukromá stránka s výkladem.</p>
+            </div>
+            <div>
+              <strong>Projekt</strong>
+              <div class="footer-links">
+                <a href="/tarot.html">Zahájit výklad</a>
+                <a href="/blog.html">Magazín</a>
+                <a href="/#faq">FAQ</a>
+                <a href="/kontakt.html">Kontakt</a>
+              </div>
+            </div>
+            <div>
+              <strong>Dokumenty</strong>
+              <div class="footer-links">
+                <a href="/obchodni-podminky.html">Obchodní podmínky</a>
+                <a href="/ochrana-osobnich-udaju.html">Ochrana osobních údajů</a>
+                <a href="/cookies.html">Cookies</a>
+              </div>
+            </div>
+          </div>
+          <div class="footer-small"><span>© <span data-year>2026</span> Virtuální kartářka</span><span>Symbolický vhled, ne odborné doporučení.</span></div>
+        </div>
+      </footer>
+  </div>
   <script src="/assets/site.js" defer></script>
 
 </body>

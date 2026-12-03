@@ -120,3 +120,8 @@ body.vk-has-upgrade-notice .site-main{padding-top:58px;}
   .vk-upgrade-notice span:not(.vk-upgrade-notice__icon){font-size:15px;}
   body.vk-has-upgrade-notice .site-main{padding-top:76px;}
 }
+
+/* SEO 2026-12: podtitul v H1 a poznámka k recenzím */
+.hero h1 .h1-sub{display:block;margin-top:14px;font-family:"Cormorant Garamond",serif;font-size:clamp(18px,2.2vw,26px);font-style:italic;font-weight:600;letter-spacing:.04em;line-height:1.25;color:var(--text2);text-shadow:none;text-transform:none}
+.reviews-note{max-width:680px;margin:22px auto 0;text-align:center;color:var(--muted);font-size:15px;line-height:1.45}
+.tarot-info .card a{color:var(--gold2)}
