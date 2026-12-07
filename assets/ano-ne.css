@@ -1,0 +1,73 @@
+/* Tarot ano/ne – nástroj */
+.yn-hero{padding-bottom:20px}
+.yn-tool-wrap{padding:10px 0 70px}
+.yn-panel{width:min(820px,100%);margin:0 auto;border:1px solid var(--line2);border-radius:30px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));box-shadow:var(--shadow);padding:30px}
+.yn-step{display:none}
+.yn-step.is-active{display:block;animation:ynFade .45s ease}
+@keyframes ynFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.yn-panel .field label{display:block;font-family:Cinzel,serif;color:var(--gold);letter-spacing:.16em;text-transform:uppercase;font-size:12.5px;margin-bottom:8px}
+.yn-panel textarea{width:100%;border:1px solid var(--line2);border-radius:16px;background:rgba(255,255,255,.055);color:var(--text);font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:600;padding:14px 16px;outline:none;resize:vertical;min-height:96px}
+.yn-panel textarea:focus{border-color:var(--gold);box-shadow:0 0 24px rgba(216,169,71,.12)}
+.yn-panel .hint{color:rgba(214,199,235,.82);font-size:17px;line-height:1.38;margin-top:8px}
+.yn-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
+.yn-quota{text-align:center;color:var(--muted);font-size:15.5px;margin-top:14px}
+.yn-error{text-align:center;color:#ffb4c8;font-size:16px;margin-top:8px;min-height:1em}
+.yn-note{border-left:2px solid var(--violet2);padding-left:12px;color:var(--text2);font-size:16.5px}
+
+.yn-pick-lead{text-align:center;color:var(--text2);font-size:19px;margin-bottom:22px}
+.yn-spread{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.yn-pick{width:92px;height:150px;border:1px solid var(--line2);border-radius:14px;background:linear-gradient(145deg,#201038,#0b0614);color:var(--gold);cursor:pointer;position:relative;transition:transform .25s,border-color .25s,box-shadow .25s;animation:ynDeal .5s ease both;animation-delay:calc(var(--i) * 70ms)}
+.yn-pick::before{content:"☾";font-size:30px}
+.yn-pick:hover:not(:disabled){transform:translateY(-8px);border-color:var(--gold);box-shadow:0 0 28px rgba(216,169,71,.2)}
+.yn-pick:disabled{cursor:default;opacity:.35}
+.yn-pick.is-chosen{opacity:1;transform:translateY(-12px) scale(1.06);border-color:var(--gold2);box-shadow:0 0 40px rgba(255,224,138,.35)}
+@keyframes ynDeal{from{opacity:0;transform:translateY(-24px) rotate(-6deg)}to{opacity:1;transform:none}}
+
+.yn-result{display:grid;grid-template-columns:190px 1fr;gap:28px;align-items:center}
+.yn-card{width:190px;height:290px;perspective:1000px}
+.yn-card__inner{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d;animation:ynFlip .9s ease both}
+@keyframes ynFlip{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
+.yn-card.is-flipped .yn-card__inner{transform:rotateY(180deg)}
+.yn-card__back,.yn-card__front{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line)}
+.yn-card__back{background:linear-gradient(145deg,#201038,#0b0614);display:grid;place-items:center}
+.yn-card__back::before{content:"☾";color:var(--gold);font-size:40px}
+.yn-card__front{transform:rotateY(180deg);background:radial-gradient(circle at 50% 30%,rgba(255,224,138,.16),transparent 60%),linear-gradient(160deg,#281545,#0d0617);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center;box-shadow:0 20px 58px rgba(0,0,0,.38)}
+.yn-card__num{font-family:Cinzel,serif;color:var(--gold);font-size:13px;letter-spacing:.14em}
+.yn-card__sym{font-size:54px;color:var(--gold2);text-shadow:0 0 24px rgba(255,224,138,.35)}
+.yn-card__front strong{font-family:Cinzel,serif;color:var(--text);font-size:18px;letter-spacing:.03em}
+.yn-result__q{font-style:italic;color:var(--muted);font-size:18px}
+.yn-result__card{font-size:20px;margin-top:6px}
+.yn-result__verdict{margin:12px 0}
+.yn-result__verdict .yn-badge{font-size:15px;padding:8px 18px}
+.yn-result__body p{color:var(--text2);line-height:1.5}
+.yn-result__body p+p{margin-top:10px}
+.yn-result__body a{color:var(--gold2)}
+
+.yn-upsell,.yn-limit{margin-top:28px;text-align:center;padding:26px;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,224,138,.10),rgba(157,99,255,.08))}
+.yn-limit{margin-top:0}
+.yn-upsell h2,.yn-limit h2{font-size:clamp(24px,3vw,32px)}
+.yn-upsell p,.yn-limit p{color:var(--text2);max-width:620px;margin:10px auto 0;line-height:1.5}
+.yn-limit__mark{font-size:40px;color:var(--gold2);margin-bottom:8px}
+
+.yn-table-wrap{overflow-x:auto;margin:18px 0}
+.yn-table{width:100%;border-collapse:collapse;font-size:17px}
+.yn-table th{font-family:Cinzel,serif;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;font-size:12px;text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+.yn-table td{padding:11px 8px;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top;color:var(--text2)}
+.yn-table td:first-child{white-space:nowrap}
+.yn-table td:first-child a{color:var(--text);text-decoration:none}
+.yn-table td:first-child a:hover{color:var(--gold2)}
+.yn-table td:nth-child(2){white-space:nowrap}
+.yn-disclaimer{margin-top:26px;font-size:15px}
+
+@media(max-width:700px){
+  .yn-panel{padding:22px 16px;border-radius:24px}
+  .yn-pick{width:72px;height:118px}
+  .yn-pick::before{font-size:24px}
+  .yn-result{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .yn-card{width:160px;height:244px}
+  .yn-result__body .yn-note{text-align:left}
+  .yn-actions .btn{width:100%;justify-content:center}
+  .yn-table{font-size:15.5px}
+  .yn-table td:nth-child(3){min-width:200px}
+}
+@media(prefers-reduced-motion:reduce){.yn-step.is-active,.yn-pick,.yn-card__inner{animation:none}}

@@ -125,3 +125,32 @@ body.vk-has-upgrade-notice .site-main{padding-top:58px;}
 .hero h1 .h1-sub{display:block;margin-top:14px;font-family:"Cormorant Garamond",serif;font-size:clamp(18px,2.2vw,26px);font-style:italic;font-weight:600;letter-spacing:.04em;line-height:1.25;color:var(--text2);text-shadow:none;text-transform:none}
 .reviews-note{max-width:680px;margin:22px auto 0;text-align:center;color:var(--muted);font-size:15px;line-height:1.45}
 .tarot-info .card a{color:var(--gold2)}
+
+/* 2026-12: průvodce kartami a odpovědi ano/ne */
+.yn-badge{display:inline-block;font-family:Cinzel,serif;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px;border:1px solid;white-space:nowrap}
+.yn-ano{color:#1d1206;background:linear-gradient(135deg,#ffe08a,#d8a947);border-color:#ffe08a}
+.yn-spis-ano{color:#ffe08a;background:rgba(255,224,138,.12);border-color:rgba(255,224,138,.55)}
+.yn-nejasne{color:#e3ccff;background:rgba(157,99,255,.16);border-color:rgba(207,156,255,.5)}
+.yn-spis-ne{color:#f4c6d6;background:rgba(214,108,148,.12);border-color:rgba(214,108,148,.45)}
+.yn-ne{color:#fff;background:linear-gradient(135deg,#a33e67,#6c1f43);border-color:#c45a83}
+.crumbs{font-size:14px;color:var(--muted);margin-bottom:14px}
+.crumbs a{color:var(--muted)}
+.crumbs a:hover{color:var(--gold2)}
+.card-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0 30px;padding:18px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.04)}
+.card-facts div{display:flex;flex-direction:column;gap:4px}
+.card-facts dt{font-family:Cinzel,serif;color:var(--gold);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
+.card-facts dd{margin:0;color:var(--text2);font-size:17px}
+.card-facts__sym{color:var(--gold2)}
+.yn-line{margin:4px 0 6px}
+.card-pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+.card-pager a{color:var(--gold2);font-family:Cinzel,serif;font-size:13px;letter-spacing:.06em;text-decoration:none}
+.arcana-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin:8px 0 40px}
+.arcana-card{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:18px 12px;border:1px solid var(--line2);border-radius:20px;background:linear-gradient(160deg,#281545,#0d0617);text-decoration:none;color:var(--text);transition:transform .2s,border-color .2s,box-shadow .2s}
+.arcana-card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 0 30px rgba(216,169,71,.16)}
+.arcana-card__num{font-family:Cinzel,serif;color:var(--gold);font-size:12px;letter-spacing:.14em}
+.arcana-card__sym{font-size:34px;color:var(--gold2)}
+.arcana-card strong{font-family:Cinzel,serif;font-size:16px;letter-spacing:.03em}
+.arcana-card small{color:var(--muted);font-size:15px;margin-bottom:4px}
+.hero-free{margin-top:18px;font-size:18px}
+.hero-free a{color:var(--gold2)}
+@media(max-width:600px){.card-facts{grid-template-columns:1fr}.arcana-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

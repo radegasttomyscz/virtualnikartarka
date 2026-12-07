@@ -71,6 +71,7 @@
             <a href="/#jak-to-funguje">Jak to funguje</a>
             <a href="/#cenik">Ceník</a>
             <a href="/blog.html">Magazín</a>
+            <a href="/tarot-ano-ne.html">Ano/ne zdarma</a>
             <a class="nav-button is-active" href="/tarot.html">Zahájit výklad</a>
           </nav>
         </div>
@@ -144,6 +145,8 @@
               <div class="footer-links">
                 <a href="/tarot.html">Zahájit výklad</a>
                 <a href="/blog.html">Magazín</a>
+                <a href="/tarot-ano-ne.html">Tarot ano/ne zdarma</a>
+                <a href="/vyznam-tarotovych-karet.html">Význam karet</a>
                 <a href="/#faq">FAQ</a>
                 <a href="/kontakt.html">Kontakt</a>
               </div>
@@ -207,6 +210,7 @@
   const params = new URLSearchParams(location.search);
   const typeParam = params.get('type'); if(typeParam && typeMap[typeParam]) selectType(typeMap[typeParam]);
   const param = params.get('cat'); if(param && map[param]) selectCategory(map[param]);
+  const qParam = params.get('q'); if(qParam){ const qEl = document.getElementById('question'); if(qEl && !qEl.value) qEl.value = qParam.slice(0, 280); }
   document.querySelectorAll('.type-card').forEach(btn=>btn.addEventListener('click',()=>selectType(btn.dataset.type)));
   document.querySelectorAll('.cat').forEach(btn=>btn.addEventListener('click',()=>selectCategory(btn.dataset.cat)));
   document.getElementById('question').addEventListener('input', e=>{document.getElementById('charCount').textContent=e.target.value.length});

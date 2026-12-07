@@ -15,6 +15,7 @@
             <a href="/#jak-to-funguje">Jak to funguje</a>
             <a href="/#cenik">Ceník</a>
             <a class="${is('blog')}" href="/blog.html">Magazín</a>
+            <a class="${is('yn')}" href="/tarot-ano-ne.html">Ano/ne zdarma</a>
             <a class="nav-button${is('tarot')}" href="/tarot.html">Zahájit výklad</a>
           </nav>
         </div>
@@ -57,6 +58,8 @@
               <div class="footer-links">
                 <a href="/tarot.html">Zahájit výklad</a>
                 <a href="/blog.html">Magazín</a>
+                <a href="/tarot-ano-ne.html">Tarot ano/ne zdarma</a>
+                <a href="/vyznam-tarotovych-karet.html">Význam karet</a>
                 <a href="/#faq">FAQ</a>
                 <a href="/kontakt.html">Kontakt</a>
               </div>
