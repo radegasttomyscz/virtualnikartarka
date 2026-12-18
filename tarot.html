@@ -58,6 +58,8 @@
     .symbolic-footnote{max-width:680px;margin:14px auto 0;text-align:center;color:rgba(214,199,235,.70);font-size:14.5px;line-height:1.45}
     .symbolic-footnote strong{font-family:Cinzel,serif;color:rgba(246,202,93,.74);letter-spacing:.08em;text-transform:uppercase;font-size:11px;margin-right:5px}
     @media(max-width:760px){.choice-title{font-size:21px}.type-card p{font-size:18px}.field input,.field textarea{font-size:20px}.symbolic-footnote{text-align:left;font-size:14px}.form-actions .btn{width:100%;justify-content:center}}
+    #phase-start.from-free .page-title{font-size:clamp(2rem,6.5vw,3.8rem)}
+  #phase-start.from-free .ritual-mark{display:none}
   </style>
 </head>
 <body data-page="tarot">
@@ -210,7 +212,29 @@
   const params = new URLSearchParams(location.search);
   const typeParam = params.get('type'); if(typeParam && typeMap[typeParam]) selectType(typeMap[typeParam]);
   const param = params.get('cat'); if(param && map[param]) selectCategory(map[param]);
-  const qParam = params.get('q'); if(qParam){ const qEl = document.getElementById('question'); if(qEl && !qEl.value) qEl.value = qParam.slice(0, 280); }
+  // Backward compatibility for already-open older free-reading pages. New links never include q.
+  let incomingQuestion = params.get('q') || '';
+  if (params.has('q')) {
+    params.delete('q');
+    try { history.replaceState(history.state, '', location.pathname + (params.size ? '?' + params : '') + location.hash); } catch {}
+  }
+  if (selectedType === 'otazka') {
+    try {
+      const raw = sessionStorage.getItem('vk_paid_handoff_v1');
+      sessionStorage.removeItem('vk_paid_handoff_v1');
+      const data = JSON.parse(raw || 'null');
+      const age = Date.now() - data?.at;
+      if (typeof data?.q === 'string' && age >= 0 && age < 10 * 60 * 1000) incomingQuestion ||= data.q;
+    } catch {}
+    if (incomingQuestion.trim()) {
+      const input = document.getElementById('question');
+      input.value = incomingQuestion.slice(0, 280);
+      document.getElementById('charCount').textContent = String(input.value.length);
+      document.getElementById('phase-start').classList.add('from-free');
+      document.querySelector('#phase-start h1').textContent = 'Pokračuj ve výkladu';
+      document.querySelector('#phase-start .lead').textContent = 'Otázku už máš vyplněnou. Vyber oblast a vytáhni si tři karty pro výklad za 49 Kč.';
+    }
+  }
   document.querySelectorAll('.type-card').forEach(btn=>btn.addEventListener('click',()=>selectType(btn.dataset.type)));
   document.querySelectorAll('.cat').forEach(btn=>btn.addEventListener('click',()=>selectCategory(btn.dataset.cat)));
   document.getElementById('question').addEventListener('input', e=>{document.getElementById('charCount').textContent=e.target.value.length});
@@ -251,11 +275,12 @@
       if(sl) sl.textContent='Dobrá odpověď nevzniká ve spěchu. Balíček se nejdřív musí ztišit, promíchat tvoji otázku se symboly a vybrat tři karty, které mohou osvětlit právě tuto situaci.';
       if(st) st.textContent='Karty se míchají pro tvoji otázku… nech je chvíli vybrat správné symboly.';
     }
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){preparePick();return;}
     show('phase-shuffle');
     const area=document.getElementById('shuffleArea');area.innerHTML='';
     for(let i=0;i<14;i++){const d=document.createElement('div');d.className='shuffle-card';d.textContent='☾';area.appendChild(d)}
-    let progress=0;const cards=[...area.children];
-    const int=setInterval(()=>{progress+=3.125;document.getElementById('barFill').style.width=Math.min(progress,100)+'%';cards.forEach((c,i)=>{const a=(Date.now()/35+i*31)%360;const x=Math.sin(a)*155;const y=Math.cos(a*1.23)*78;const r=(a+i*19)%70-35;c.style.transform=`translate(${x}px,${y}px) rotate(${r}deg)`});if(progress>=100){clearInterval(int);setTimeout(preparePick,500)}},250)
+    const started=performance.now();document.getElementById('barFill').style.width='0%';const cards=[...area.children];
+    const int=setInterval(()=>{const progress=(performance.now()-started)/30;document.getElementById('barFill').style.width=Math.min(progress,100)+'%';cards.forEach((c,i)=>{const a=(Date.now()/35+i*31)%360;const x=Math.sin(a)*155;const y=Math.cos(a*1.23)*78;const r=(a+i*19)%70-35;c.style.transform=`translate(${x}px,${y}px) rotate(${r}deg)`});if(progress>=100){clearInterval(int);preparePick()}},50)
   }
   function preparePick(){assignedCards=shuffleCopy(DECK).slice(0,12).map(adaptCard);picked=[];const spread=document.getElementById('spread');spread.innerHTML='';assignedCards.forEach((card,i)=>{const el=document.createElement('button');el.className='pick-card';el.type='button';el.dataset.index=i;el.addEventListener('click',()=>pickCard(el,i));spread.appendChild(el)});document.getElementById('confirmPick').disabled=true;show('phase-pick')}
   function pickCard(el,i){if(el.classList.contains('selected')){picked=picked.filter(x=>x!==i);el.classList.remove('selected');el.removeAttribute('data-order')}else{if(picked.length>=3)return;picked.push(i);el.classList.add('selected');el.dataset.order=picked.length}document.querySelectorAll('.pick-card.selected').forEach(x=>{x.dataset.order=picked.indexOf(Number(x.dataset.index))+1});document.getElementById('confirmPick').disabled=picked.length!==3}
@@ -285,8 +310,8 @@
     }
     return payload;
   }
-  function orderUrl(){const enc=encodeURIComponent(currentPayload);return 'https://form.simpleshop.cz/oPWle/buy/?vk='+enc+'#vk='+enc}
-  function ready(){const row=document.getElementById('revealRow');row.innerHTML='';picked.forEach((idx,i)=>{const card=assignedCards[idx];row.innerHTML+=`<div class="result-card"><div class="pos">${POSITIONS[i]}</div><div class="sym">${card.sym}</div><strong>${card.name}</strong><small>${card.sub}</small></div>`});const lead=document.getElementById('readyLead');const text=document.getElementById('readyText');if(selectedType==='30dni'){lead.textContent='Rituál je hotový. Tři karty už znáš — jejich širší poselství se otevře v obsáhlejším výkladu na následujících 30 dní.';text.textContent='Dokonči objednávku varianty Výklad na 30 dní a dostaneš soukromou stránku s výkladem i odkaz do e-mailu.';}else{lead.textContent='Rituál je hotový. Tři karty už znáš — jejich odpověď na tvoji otázku se otevře v soukromém výkladu.';text.textContent='Dokonči objednávku varianty Výklad na otázku a dostaneš soukromou stránku s výkladem i odkaz do e-mailu.';}const status=document.getElementById('autofillStatus');const orderBtn=document.getElementById('orderBtn');const editBtn=document.getElementById('editInput');currentPayload='';status.textContent='';orderBtn.disabled=true;editBtn.style.display='none';try{currentPayload=compactPayload();orderBtn.disabled=false;window.VK_RITUAL_PAYLOAD=currentPayload;try{sessionStorage.setItem('VK_RITUAL_PAYLOAD',currentPayload)}catch(e){}}catch(e){status.textContent=e.message;status.setAttribute('role','alert');editBtn.style.display='inline-flex';try{sessionStorage.removeItem('VK_RITUAL_PAYLOAD')}catch(err){}}show('phase-ready')}
+  function orderUrl(){const enc=encodeURIComponent(currentPayload);return 'https://form.simpleshop.cz/oPWle/buy/#vk='+enc}
+  function ready(){const row=document.getElementById('revealRow');row.innerHTML='';picked.forEach((idx,i)=>{const card=assignedCards[idx];row.innerHTML+=`<div class="result-card"><div class="pos">${POSITIONS[i]}</div><div class="sym">${card.sym}</div><strong>${card.name}</strong><small>${card.sub}</small></div>`});const lead=document.getElementById('readyLead');const text=document.getElementById('readyText');if(selectedType==='30dni'){lead.textContent='Rituál je hotový. Tři karty už znáš — jejich širší poselství se otevře v obsáhlejším výkladu na následujících 30 dní.';text.textContent='Dokonči objednávku varianty Výklad na 30 dní a dostaneš soukromou stránku s výkladem i odkaz do e-mailu.';}else{lead.textContent='Rituál je hotový. Tři karty už znáš — jejich odpověď na tvoji otázku se otevře v soukromém výkladu.';text.textContent='Dokonči objednávku varianty Výklad na otázku a dostaneš soukromou stránku s výkladem i odkaz do e-mailu.';}const status=document.getElementById('autofillStatus');const orderBtn=document.getElementById('orderBtn');orderBtn.textContent='K objednávce za '+(selectedType==='30dni'?'99':'49')+' Kč';const editBtn=document.getElementById('editInput');currentPayload='';status.textContent='';orderBtn.disabled=true;editBtn.style.display='none';try{currentPayload=compactPayload();orderBtn.disabled=false;window.VK_RITUAL_PAYLOAD=currentPayload;try{sessionStorage.setItem('VK_RITUAL_PAYLOAD',currentPayload)}catch(e){}}catch(e){status.textContent=e.message;status.setAttribute('role','alert');editBtn.style.display='inline-flex';try{sessionStorage.removeItem('VK_RITUAL_PAYLOAD')}catch(err){}}show('phase-ready')}
   document.getElementById('editInput').addEventListener('click',()=>show('phase-start'));
   document.getElementById('orderBtn').addEventListener('click',()=>{
     if(!currentPayload || currentPayload.length>500){
