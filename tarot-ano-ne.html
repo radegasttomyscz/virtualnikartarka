@@ -191,7 +191,15 @@
     function fmt(ts) { return new Date(ts).toLocaleString('cs-CZ', { weekday: 'long', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }); }
     function rnd(n) { const a = new Uint32Array(1); const lim = Math.floor(0x100000000 / n) * n; do { crypto.getRandomValues(a); } while (a[0] >= lim); return a[0] % n; }
     function show(id) { ['ynAsk', 'ynPick', 'ynResult', 'ynLimit'].forEach((x) => $(x).classList.toggle('is-active', x === id)); $('ynTool').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-    function paidLink(q) { return PAID_URL + (q ? '&q=' + encodeURIComponent(q) : ''); }
+    // Continue in the same tab without putting the question in the URL or request.
+    function bindPaidHandoff(id, q) {
+      const link = $(id).querySelector('[data-paid-handoff]');
+      if (!link) return;
+      link.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !q) return;
+        try { sessionStorage.setItem('vk_paid_handoff_v1', JSON.stringify({ q, at: Date.now() })); } catch {}
+      });
+    }
 
     function updateQuota() {
       const r = remaining();
@@ -207,8 +215,9 @@
           <h2>Karty si potřebují <em>chvíli odpočinout.</em></h2>
           <p>Tři otázky zdarma máš za sebou. Další odpovědi ano/ne se ti odemknou <strong>${esc(fmt(resetTs))}</strong>.</p>
           <p>Pokud tě otázka pálí teď, polož ji ve <strong>výkladu na otázku za 49 Kč</strong>. Dostaneš tři karty a osobní výklad toho, co k situaci vedlo, kde právě stojíš a kam se věci hýbou. A žádný limit na počet otázek.</p>
-          <div class="yn-actions"><a class="btn btn-primary" href="${paidLink(q)}">Položit otázku za 49 Kč</a><a class="btn btn-ghost" href="/vyznam-tarotovych-karet.html">Projít význam karet</a></div>
+          <div class="yn-actions"><a class="btn btn-primary" data-paid-handoff href="${PAID_URL}">Položit otázku za 49 Kč</a><a class="btn btn-ghost" href="/vyznam-tarotovych-karet.html">Projít význam karet</a></div>
         </div>`;
+      bindPaidHandoff('ynLimit', q);
       show('ynLimit');
     }
 
@@ -230,11 +239,12 @@
         <div class="yn-upsell">
           <h2>Chceš vědět <em>proč</em> a co s tím?</h2>
           <p>Jedna karta dá rychlý směr. Ve výkladu na otázku za 49 Kč vybereš tři karty a dostaneš osobní výklad: co k situaci vedlo, kde teď stojíš a co přinese nejbližších 30 dní.</p>
-          <div class="yn-actions"><a class="btn btn-primary" href="${paidLink(q)}">Rozvést odpověď za 49 Kč</a>${r > 0 ? '<button class="btn btn-ghost" type="button" id="ynAgain">Zeptat se na jinou otázku</button>' : ''}</div>
+          <div class="yn-actions"><a class="btn btn-primary" data-paid-handoff href="${PAID_URL}">Rozvést odpověď za 49 Kč</a>${r > 0 ? '<button class="btn btn-ghost" type="button" id="ynAgain">Zeptat se na jinou otázku</button>' : ''}</div>
           <p class="yn-quota">${r > 0 ? `Zdarma ti zbývá ${r} ${r === 1 ? 'otázka' : 'otázky'} ze 3.` : `Otázky zdarma máš vyčerpané. Nové se odemknou ${esc(fmt(localResetAt()))}.`}</p>
         </div>`;
       const again = $('ynAgain');
       if (again) again.addEventListener('click', () => { $('ynQuestion').value = ''; updateQuota(); show('ynAsk'); $('ynQuestion').focus(); });
+      bindPaidHandoff('ynResult', q);
       show('ynResult');
     }
 
