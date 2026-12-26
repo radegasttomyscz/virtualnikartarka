@@ -116,6 +116,13 @@
       <p>Celý význam každé karty najdeš v průvodci <a href="/vyznam-tarotovych-karet.html">Význam tarotových karet</a>.</p>
       <h2>Jak se ptát, aby odpověď dávala smysl</h2>
       <p>Nejlíp fungují otázky, které se týkají tebe a blízké budoucnosti. „Mám se tento měsíc přihlásit na ten kurz?“ dá užitečnější odpověď než „Budu někdy bohatá?“. Vyhni se otázkám, které obsahují dvě možnosti najednou, a nepokládej stejnou otázku pořád dokola. Víc tipů najdeš v článku <a href="/blog/ano-nebo-ne-tarot.html">Ano, nebo ne? Kdy se ptát karet na jistotu</a>.</p>
+      <div class="article-related">
+        <h2>Pošli tarot ano/ne dál</h2>
+        <p>Sdílíš veřejný odkaz na nástroj. Tvoje otázka ani vytažená karta se nepřipojí.</p>
+        <button class="btn btn-ghost" id="ynShare" type="button" hidden>Sdílet odkaz</button>
+        <p id="ynShareStatus" role="status"></p>
+        <a id="ynShareLink" href="https://virtualnikartarka.cz/tarot-ano-ne.html">https://virtualnikartarka.cz/tarot-ano-ne.html</a>
+      </div>
       <h2>Časté otázky</h2>
       <div class="faq">
           <details><summary>Jak funguje tarot ano/ne?</summary><p>Napíšeš otázku, na kterou se dá odpovědět ano, nebo ne, a vytáhneš si jednu kartu z 22 karet velké arkány. Každá karta má svůj tradiční směr: ano, spíš ano, zatím nejasné, spíš ne, nebo ne. K odpovědi dostaneš i krátké vysvětlení.</p></details>
@@ -162,6 +169,33 @@
       </footer>
   </div>
   <script src="/assets/site.js" defer></script>
+  <script>
+    (() => {
+      const button = document.getElementById('ynShare');
+      const status = document.getElementById('ynShareStatus');
+      const url = document.getElementById('ynShareLink').href;
+      if (!navigator.share && !navigator.clipboard?.writeText) return;
+
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        status.textContent = '';
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: 'Tarot ano/ne zdarma | Virtuální kartářka', url });
+            return;
+          } catch (error) {
+            if (error.name === 'AbortError') return;
+          }
+        }
+        try {
+          await navigator.clipboard.writeText(url);
+          status.textContent = 'Odkaz je zkopírovaný.';
+        } catch {
+          status.textContent = 'Odkaz můžeš zkopírovat ručně z řádku níže.';
+        }
+      });
+    })();
+  </script>
   <script>
   const YN_CARDS = [{"n": "Blázen", "num": "0", "s": "☼", "v": "spis-ano", "t": "Blázen říká spíš ano, ale ne proto, že je všechno jisté. Ukazuje odvahu vykročit dřív, než znáš celou cestu. Pokud se ptáš, jestli něco začít, karty tě nebrzdí. Jen si nech otevřené oči a nepodceň praktické věci.", "u": "/blog/karta-blazen-v-tarotu.html"}, {"n": "Mág", "num": "I", "s": "✦", "v": "ano", "t": "Mág odpovídá jasně ano. Máš v rukou všechno, co potřebuješ, a teď záleží na tom, jestli to použiješ. Odpověď je ano hlavně tehdy, když budeš jednat ty, ne čekat, až se věci stanou samy.", "u": "/blog/karta-mag-v-tarotu.html"}, {"n": "Velekněžka", "num": "II", "s": "☾", "v": "nejasne", "t": "Velekněžka odpověď zatím neodhaluje. Nejde o ne, spíš o to, že rozhodující informace ještě nevyšla na povrch. Zkus se zeptat, co ti tvoje intuice říká, když na otázku nemyslíš. A dej věci pár dní.", "u": "/blog/karta-veleknezka-v-tarotu.html"}, {"n": "Císařovna", "num": "III", "s": "✿", "v": "ano", "t": "Císařovna odpovídá ano. Je to karta růstu, hojnosti a věcí, které přirozeně dozrávají. Odpověď je ano, ale nečekej výsledek přes noc. To, o co se ptáš, potřebuje péči a trochu času, aby mohlo vyrůst.", "u": "/blog/karta-cisarovna-v-tarotu.html"}, {"n": "Císař", "num": "IV", "s": "♜", "v": "spis-ano", "t": "Císař říká spíš ano, pod podmínkou. Odpověď je pozitivní, pokud do věci vneseš řád, plán a jasné hranice. Tam, kde chybí struktura, se karta mění v varování. Postav pevný základ a teprve pak čekej výsledek.", "u": "/blog/karta-cisar-v-tarotu.html"}, {"n": "Velekněz", "num": "V", "s": "☩", "v": "spis-ano", "t": "Velekněz říká spíš ano, pokud půjdeš osvědčenou cestou. Je to karta tradice, rady a ověřených postupů. Odpověď je pozitivní, když se opřeš o zkušenost druhých nebo o hodnoty, kterým věříš. Experimenty teď nejsou jeho parketa.", "u": "/blog/karta-veleknez-v-tarotu.html"}, {"n": "Milenci", "num": "VI", "s": "⚭", "v": "ano", "t": "Milenci odpovídají ano, pokud jde o volbu srdce, za kterou si stojíš. Je to karta spojení a souladu. Odpověď je ano tam, kde je mezi lidmi nebo mezi tebou a tvým rozhodnutím skutečná shoda. Pokud se rozhoduješ jen napůl, karta tě vyzývá nejdřív si ujasnit, co opravdu chceš.", "u": "/blog/karta-milenci-v-tarotu.html"}, {"n": "Vůz", "num": "VII", "s": "♞", "v": "ano", "t": "Vůz odpovídá ano. Je to karta pohybu, vítězství a pevné vůle. Věci se dávají do pohybu a máš šanci dojet tam, kam chceš. Podmínka je jediná: musíš držet směr a nenechat se rozhodit protichůdnými tlaky.", "u": "/blog/karta-vuz-v-tarotu.html"}, {"n": "Síla", "num": "VIII", "s": "∞", "v": "ano", "t": "Síla odpovídá ano. Zvládneš to, i když to nebude bez námahy. Nejde o sílu, která tlačí, ale o klidnou vytrvalost a trpělivost. Odpověď je ano, pokud nebudeš jednat ze strachu nebo vzteku, ale s rozvahou.", "u": "/blog/karta-sila-v-tarotu.html"}, {"n": "Poustevník", "num": "IX", "s": "◇", "v": "spis-ne", "t": "Poustevník říká spíš ne, nebo aspoň teď ne. Není to odmítnutí navždy. Karta ukazuje, že nejdřív potřebuješ čas a ticho, abys věděl/a, co vlastně chceš. Než budeš čekat odpověď od světa, najdi ji v sobě.", "u": "/blog/karta-poustevnik-v-tarotu.html"}, {"n": "Kolo osudu", "num": "X", "s": "◎", "v": "spis-ano", "t": "Kolo osudu říká spíš ano. Věci se točí a přichází obrat, většinou k lepšímu. Jen počítej s tím, že ne všechno máš pod kontrolou. Odpověď je ano, pokud se dokážeš přizpůsobit a využít příležitost, až přijde.", "u": "/blog/karta-kolo-osudu-v-tarotu.html"}, {"n": "Spravedlnost", "num": "XI", "s": "⚖", "v": "nejasne", "t": "Spravedlnost nedává jednoduché ano ani ne. Odpověď bude odpovídat tomu, co do věci vložíš. Pokud jednáš poctivě a máš pravdu na své straně, výsledek bude férový. Zvaž fakta a rozhodni se podle nich, ne podle přání.", "u": "/blog/karta-spravedlnost-v-tarotu.html"}, {"n": "Viselec", "num": "XII", "s": "☍", "v": "spis-ne", "t": "Viselec říká spíš ne, aspoň ne teď. Věci jsou pozastavené a tlačení na ně nepomůže. Karta tě vyzývá podívat se na situaci z jiného úhlu. Možná zjistíš, že ses ptal/a na špatnou otázku.", "u": "/blog/karta-viselec-v-tarotu.html"}, {"n": "Smrt", "num": "XIII", "s": "✧", "v": "ne", "t": "Smrt říká ne, ale ne tak, jak by se mohlo zdát. Ukazuje, že to, na co se ptáš, v současné podobě končí. Neznamená nic tragického. Spíš že je čas něco uzavřít, aby se mohlo otevřít něco nového.", "u": "/blog/karta-smrt-v-tarotu.html"}, {"n": "Mírnost", "num": "XIV", "s": "♒", "v": "spis-ano", "t": "Mírnost říká spíš ano, ale pomalu. Věci se skládají správným směrem, jen potřebují čas a trpělivost. Odpověď je ano, pokud nebudeš spěchat a najdeš rozumný střed mezi tím, co chceš, a tím, co je možné.", "u": "/blog/karta-mirnost-v-tarotu.html"}, {"n": "Ďábel", "num": "XV", "s": "♑", "v": "ne", "t": "Ďábel říká ne, nebo aspoň ne tak, jak si představuješ. Ukazuje, že tě v situaci něco drží: závislost, strach, touha nebo vztah, který ti nedělá dobře. Odpověď je ne, dokud se z toho pouta nevymaníš. Dobrá zpráva je, že řetězy na kartě jsou volné.", "u": "/blog/karta-dabel-v-tarotu.html"}, {"n": "Věž", "num": "XVI", "s": "⚡", "v": "ne", "t": "Věž říká ne. Ukazuje, že to, na co se ptáš, stojí na nepevných základech, a že přichází otřes nebo odhalení. Nemusí to být katastrofa. Spíš okamžik pravdy, po kterém můžeš stavět znovu a lépe.", "u": "/blog/karta-vez-v-tarotu.html"}, {"n": "Hvězda", "num": "XVII", "s": "★", "v": "ano", "t": "Hvězda odpovídá ano. Je to karta naděje, uzdravení a víry v to, že věci dopadnou dobře. Odpověď je ano, i když možná ne hned. Důvěřuj svému směru a dál dělej to, co děláš.", "u": "/blog/karta-hvezda-v-tarotu.html"}, {"n": "Měsíc", "num": "XVIII", "s": "☽", "v": "nejasne", "t": "Měsíc nedává jasnou odpověď. Situace je zahalená a něco ještě není vidět. Nemusí to znamenat ne, spíš to, že teď nemáš všechny informace. Nerozhoduj se ze strachu a dej věcem čas, aby se mlha zvedla.", "u": "/blog/karta-mesic-v-tarotu.html"}, {"n": "Slunce", "num": "XIX", "s": "☀", "v": "ano", "t": "Slunce odpovídá jednoznačně ano. Je to nejpozitivnější karta celé velké arkány. Přináší jasnost, radost a úspěch. Pokud se ptáš, jestli to dopadne dobře, karty říkají, že ano.", "u": "/blog/karta-slunce-v-tarotu.html"}, {"n": "Soud", "num": "XX", "s": "☊", "v": "spis-ano", "t": "Soud říká spíš ano. Je to karta probuzení, druhé šance a důležitého rozhodnutí. Odpověď je ano, pokud jsi připravený/á uzavřít minulost a odpovědět na výzvu, která přichází. Něco tě volá a stojí za to odpovědět.", "u": "/blog/karta-soud-v-tarotu.html"}, {"n": "Svět", "num": "XXI", "s": "◉", "v": "ano", "t": "Svět odpovídá ano. Je to karta naplnění, dokončení a úspěšného uzavření. To, o co se ptáš, má šanci dojít do cíle. A zároveň připomíná, že každý konec otevírá novou cestu.", "u": "/blog/karta-svet-v-tarotu.html"}];
   const YN_LABELS = {"ano": "Ano", "spis-ano": "Spíš ano", "nejasne": "Zatím nejasné", "spis-ne": "Spíš ne", "ne": "Ne"};
