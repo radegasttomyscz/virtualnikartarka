@@ -119,7 +119,9 @@
       <div class="article-related">
         <h2>Pošli tarot ano/ne dál</h2>
         <p>Sdílíš veřejný odkaz na nástroj. Tvoje otázka ani vytažená karta se nepřipojí.</p>
-        <button class="btn btn-ghost" id="ynShare" type="button" hidden>Sdílet odkaz</button>
+        <div id="ynShareControls" hidden>
+          <button class="btn btn-ghost" id="ynShare" type="button">Sdílet odkaz</button>
+        </div>
         <p id="ynShareStatus" role="status"></p>
         <a id="ynShareLink" href="https://virtualnikartarka.cz/tarot-ano-ne.html">https://virtualnikartarka.cz/tarot-ano-ne.html</a>
       </div>
@@ -176,7 +178,7 @@
       const url = document.getElementById('ynShareLink').href;
       if (!navigator.share && !navigator.clipboard?.writeText) return;
 
-      button.hidden = false;
+      document.getElementById('ynShareControls').hidden = false;
       button.addEventListener('click', async () => {
         status.textContent = '';
         if (navigator.share) {
