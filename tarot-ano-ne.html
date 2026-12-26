@@ -274,8 +274,8 @@
         </div>
         <div class="yn-upsell">
           <h2>Chceš vědět <em>proč</em> a co s tím?</h2>
-          <p>Jedna karta dá rychlý směr. Ve výkladu na otázku za 49 Kč vybereš tři karty a dostaneš osobní výklad: co k situaci vedlo, kde teď stojíš a co přinese nejbližších 30 dní.</p>
-          <div class="yn-actions"><a class="btn btn-primary" data-paid-handoff href="${PAID_URL}">Rozvést odpověď za 49 Kč</a>${r > 0 ? '<button class="btn btn-ghost" type="button" id="ynAgain">Zeptat se na jinou otázku</button>' : ''}</div>
+          <p>Stejnou otázku můžeš rozvést výkladem ze tří karet. Otázku předvyplníme a po zpracování ti pošleme soukromý odkaz na osobní výklad e-mailem.</p>
+          <div class="yn-actions"><a class="btn btn-primary" data-paid-handoff href="${PAID_URL}">Pokračovat k výkladu za 49 Kč</a>${r > 0 ? '<button class="btn btn-ghost" type="button" id="ynAgain">Zeptat se na jinou otázku</button>' : ''}</div>
           <p class="yn-quota">${r > 0 ? `Zdarma ti zbývá ${r} ${r === 1 ? 'otázka' : 'otázky'} ze 3.` : `Otázky zdarma máš vyčerpané. Nové se odemknou ${esc(fmt(localResetAt()))}.`}</p>
         </div>`;
       const again = $('ynAgain');
