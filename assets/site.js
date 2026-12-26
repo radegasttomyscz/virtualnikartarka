@@ -79,3 +79,17 @@
   }
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 })();
+
+(() => {
+  if (location.hostname !== 'virtualnikartarka.cz') return;
+  const path = location.pathname;
+  const analyticsPages = [
+    '/', '/index.html', '/tarot-ano-ne.html', '/blog.html',
+    '/vyznam-tarotovych-karet.html', '/cookies.html'
+  ];
+  if (!analyticsPages.includes(path) && !/^\/blog\/[a-z0-9-]+\.html$/.test(path)) return;
+
+  const analytics = document.createElement('script');
+  analytics.src = '/assets/analytics.js';
+  document.head.append(analytics);
+})();
