@@ -217,3 +217,10 @@ body.vk-has-upgrade-notice .site-main{padding-top:58px;}
 .article-body .yn-table td{padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top;color:var(--text2)}
 .article-body ol li,.article-body ul li{margin:8px 0}
 @media(max-width:600px){.article-body .yn-table{font-size:15.5px;min-width:600px}.article-body .yn-table-wrap{margin-right:-6px;padding-bottom:6px}}
+/* 2026-12-27: kalkulačka osudové karty */
+.birth-calc{margin-top:14px}
+.birth-calc label{display:block;font-family:Cinzel,serif;color:var(--gold);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.birth-calc__row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.birth-calc input{border:1px solid var(--line2);border-radius:12px;background:rgba(255,255,255,.06);color:var(--text);font-size:18px;padding:10px 12px;color-scheme:dark}
+.birth-calc__out{margin-top:12px;min-height:1.4em;color:var(--text2)}
+.birth-calc__out a{color:var(--gold2);font-weight:700}
