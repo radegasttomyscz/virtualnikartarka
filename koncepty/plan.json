@@ -1,0 +1,209 @@
+{
+ "note": "Koncepty článků Virtuální kartářky. Publikuje je vk_publish.py v pořadí 'order'.",
+ "articles": [
+  {
+   "order": 1,
+   "slug": "tarot-na-novy-rok",
+   "title": "Tarotový výklad na nový rok 2027: otázky na celý rok",
+   "h1": "Tarotový výklad na nový rok: jaké otázky si položit na rok 2027",
+   "card": [
+    "Tarot",
+    "Tarotový výklad na nový rok 2027",
+    "Jaké otázky si položit na celý rok, jednoduchý rozklad pro tři karty a proč si rok rozdělit na měsíce."
+   ],
+   "link_text": "Tarotový výklad na nový rok 2027",
+   "llms": "tarotový výklad na nový rok 2027, otázky na celý rok, novoroční rozklad tří karet, výklad po měsících",
+   "backlinks": [
+    "vyklad-na-30-dni",
+    "predpoved-budoucnosti-tarot"
+   ]
+  },
+  {
+   "order": 2,
+   "slug": "tarot-pro-pary",
+   "title": "Tarot pro páry: výklad na vztah, který vás spojí",
+   "h1": "Tarot pro páry: jak si spolu udělat výklad na vztah",
+   "card": [
+    "Láska a vztahy",
+    "Tarot pro páry: výklad na vztah",
+    "Rozklad pro dva, otázky, které spojují místo hádek, a pravidla, aby společný výklad zůstal hezkým zážitkem."
+   ],
+   "link_text": "Tarot pro páry: výklad na vztah",
+   "llms": "tarot pro páry, výklad karet pro dva, rozklad pěti karet pro vztah, valentýnský výklad",
+   "backlinks": [
+    "tarot-laska-vztahy",
+    "budeme-spolu-tarot"
+   ]
+  },
+  {
+   "order": 3,
+   "slug": "osudova-karta-podle-data-narozeni",
+   "title": "Osudová karta podle data narození: jak ji spočítat",
+   "h1": "Osudová karta podle data narození: jak ji spočítat a co znamená",
+   "card": [
+    "Tarot",
+    "Osudová karta podle data narození",
+    "Jak spočítat svou kartu velké arkány z data narození, příklady výpočtu a kalkulačka, která to udělá za tebe."
+   ],
+   "link_text": "Osudová karta podle data narození",
+   "llms": "osudová karta podle data narození, výpočet karty narození, kalkulačka osudové karty, příklady výpočtu",
+   "backlinks": [
+    "karta-mesice",
+    "osudova-laska-tarot"
+   ]
+  },
+  {
+   "order": 4,
+   "slug": "kyvadlo-ano-ne-nebo-tarot",
+   "title": "Kyvadlo ano/ne, nebo tarot? Rozdíly a kdy co použít",
+   "h1": "Kyvadlo ano/ne, nebo tarot: v čem se liší a kdy co použít",
+   "card": [
+    "Výklad karet",
+    "Kyvadlo ano/ne, nebo tarot?",
+    "Jak se kyvadlo a tarot liší, proč online kyvadlo není skutečné kyvadlo a na jaké otázky se který hodí."
+   ],
+   "link_text": "Kyvadlo ano/ne, nebo tarot?",
+   "llms": "kyvadlo ano/ne online vs. tarot, rozdíly, kdy co použít, na co je nepoužívat",
+   "backlinks": [
+    "ano-nebo-ne-tarot",
+    "cikanske-karty-a-tarot"
+   ]
+  },
+  {
+   "order": 5,
+   "slug": "lenormand-ano-ne",
+   "title": "Lenormand ano/ne: které karty znamenají ano a ne",
+   "h1": "Lenormand ano/ne: které karty znamenají ano, ne a proč rozhoduje kombinace",
+   "card": [
+    "Výklad karet",
+    "Lenormand ano/ne",
+    "Které lenormandské karty se obvykle čtou jako ano a které jako ne, proč rozhoduje kombinace a jednoduchý výklad se třemi kartami."
+   ],
+   "link_text": "Lenormand ano/ne",
+   "llms": "Lenormand ano/ne: příznivé a nepříznivé karty, význam kombinací, výklad tří karet",
+   "backlinks": [
+    "cikanske-karty-a-tarot",
+    "ano-nebo-ne-tarot"
+   ]
+  },
+  {
+   "order": 6,
+   "slug": "andelske-karty-ano-ne",
+   "title": "Andělské karty ano/ne: jak se liší od tarotu",
+   "h1": "Andělské karty ano/ne: jak z nich číst odpověď a v čem se liší od tarotu",
+   "card": [
+    "Výklad karet",
+    "Andělské karty ano/ne",
+    "Jak z andělských karet číst odpověď ano, nebo ne a v čem se liší od tarotu."
+   ],
+   "link_text": "Andělské karty ano/ne",
+   "llms": "andělské karty ano/ne, orákulové karty vs. tarot, jak číst odpověď z poselství karty",
+   "backlinks": [
+    "cikanske-karty-a-tarot",
+    "karta-hvezda-v-tarotu"
+   ]
+  },
+  {
+   "order": 7,
+   "slug": "vyklad-mariasovych-karet-na-7",
+   "title": "Výklad mariášových karet na 7: jak lidové vykládání funguje",
+   "h1": "Výklad mariášových karet na 7: jak funguje lidové vykládání z mariášek",
+   "card": [
+    "Výklad karet",
+    "Výklad mariášových karet na 7",
+    "Jak probíhá lidové vykládání z mariášek, jak se čtou barvy a hodnoty a čím se liší od tarotu."
+   ],
+   "link_text": "Výklad mariášových karet na 7",
+   "llms": "výklad mariášových karet na 7, lidové vykládání z mariášek, barvy a hodnoty, srovnání s tarotem",
+   "backlinks": [
+    "historie-kartarek",
+    "cikanske-karty-a-tarot"
+   ]
+  },
+  {
+   "order": 8,
+   "slug": "karta-dne-tarot",
+   "title": "Karta dne v tarotu: jak si ji vytáhnout a číst",
+   "h1": "Karta dne v tarotu: jak si každé ráno vytáhnout jednu kartu",
+   "card": [
+    "Tarot",
+    "Karta dne v tarotu",
+    "Jak si každé ráno vytáhnout jednu kartu, jaké otázky si položit a jak vést zápisník tahů."
+   ],
+   "link_text": "Karta dne v tarotu",
+   "llms": "karta dne v tarotu, denní tah jedné karty, otázky na kartu dne, vzor zápisu",
+   "backlinks": [
+    "karta-mesice",
+    "intuice-a-tarot"
+   ]
+  },
+  {
+   "order": 9,
+   "slug": "vyklad-karet-zdarma",
+   "title": "Výklad karet zdarma: co čekat a kdy dává smysl placený",
+   "h1": "Výklad karet zdarma: co od něj čekat a kdy dává smysl placený výklad",
+   "card": [
+    "Výklad karet",
+    "Výklad karet zdarma: co čekat",
+    "Co od bezplatných výkladů čekat, jak poznat férovou nabídku a kdy dává smysl placený výklad."
+   ],
+   "link_text": "Výklad karet zdarma: co čekat",
+   "llms": "výklad karet zdarma online, co čekat od bezplatného výkladu, férová nabídka, na co si dát pozor",
+   "backlinks": [
+    "vyklad-karet-online",
+    "kartarka-online"
+   ]
+  },
+  {
+   "order": 10,
+   "slug": "jak-casto-vykladat-karty",
+   "title": "Jak často si vykládat karty a proč neopakovat otázku",
+   "h1": "Jak často si vykládat karty a proč neopakovat stejnou otázku",
+   "card": [
+    "Tarot",
+    "Jak často si vykládat karty",
+    "Kolik výkladů je rozumné, proč neopakovat stejnou otázku a kdy dát kartám pauzu."
+   ],
+   "link_text": "Jak často si vykládat karty",
+   "llms": "jak často vykládat karty, opakovaná otázka, kdy dát kartám pauzu, zdravý rytmus výkladů",
+   "backlinks": [
+    "jak-polozit-otazku-tarotu",
+    "ano-nebo-ne-tarot"
+   ]
+  },
+  {
+   "order": 11,
+   "slug": "tarot-a-uplnek",
+   "title": "Tarot a úplněk: výklad na konec cyklu",
+   "h1": "Tarot a úplněk: jednoduchý výklad na konec měsíčního cyklu",
+   "card": [
+    "Tarot",
+    "Tarot a úplněk",
+    "Rozklad tří karet na konec měsíčního cyklu, otázky na uzavírání a jak navázat při novoluní."
+   ],
+   "link_text": "Tarot a úplněk",
+   "llms": "tarot a úplněk, rozklad tří karet na konec cyklu, úplňkový rituál, navázání při novoluní",
+   "backlinks": [
+    "karta-mesic-v-tarotu",
+    "karta-mesice"
+   ]
+  },
+  {
+   "order": 12,
+   "slug": "tarot-zacatecnik",
+   "title": "Tarot pro začátečníky: jak číst první výklad",
+   "h1": "Tarot pro začátečníky: jak si udělat a přečíst první výklad",
+   "card": [
+    "Tarot",
+    "Tarot pro začátečníky",
+    "Co potřebuješ, jak se naučit velkou arkánu a jak krok za krokem přečíst svůj první výklad ze tří karet."
+   ],
+   "link_text": "Tarot pro začátečníky",
+   "llms": "tarot pro začátečníky, jak se naučit velkou arkánu, první výklad ze tří karet krok za krokem, časté chyby",
+   "backlinks": [
+    "tri-karty-minulost-pritomnost-budoucnost",
+    "jak-polozit-otazku-tarotu"
+   ]
+  }
+ ]
+}
